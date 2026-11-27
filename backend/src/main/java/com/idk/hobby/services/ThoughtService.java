@@ -29,7 +29,9 @@ public class ThoughtService implements ThoughtMethods {
 
     @Override
     public List<ThoughtDTO> getAllThoughts() {
-        return thoughtRepository.findAll().stream().map(thoughDTOConverter::thoughtTODTO).toList();
+        return thoughtRepository.findAll().stream()
+                .peek(this::checkStateOfProgressValidity)
+                .map(thoughDTOConverter::thoughtTODTO).toList();
     }
 
     @Override
@@ -77,5 +79,13 @@ public class ThoughtService implements ThoughtMethods {
         }else if (thoughts.getDateDue().isBefore(thoughts.getDateOfCreation())){
             throw new ThoughtDateException("The end date cannot be in the past");
         }
+    }
+
+    private void checkStateOfProgressValidity(Thoughts thought){
+        if (thought.getDateDue().isBefore(LocalDate.now())){
+            thought.setStateOfProgress(StateOfProgress.EXPIRED);
+            thoughtRepository.save(thought);
+        }
+
     }
 }
