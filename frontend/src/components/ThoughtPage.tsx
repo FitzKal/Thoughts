@@ -4,6 +4,7 @@ import {getAllThoughts} from "../services/ThoughtService.ts";
 import {useEffect, useState} from "react";
 import type {ThoughtType} from "../types/ThoughtType.ts";
 import ThoughtCreationForm from "./ThoughtCreationForm.tsx";
+import DeleteThoughtForm from "./DeleteThoughtForm.tsx";
 
 export default function ThoughtPage() {
 
@@ -15,6 +16,7 @@ export default function ThoughtPage() {
 
     const [isCreating, setIsCreating] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [toDeleteName, setToDeleteName] = useState<string>("");
 
     useEffect(() => {
         if (isError){
@@ -36,6 +38,10 @@ export default function ThoughtPage() {
         setIsDeleting(!isDeleting)
     }
 
+    const handleThoughtToDeleteName = (name:string) =>{
+        setToDeleteName(name)
+    }
+
 
     if (!isLoading){
         return (
@@ -48,11 +54,15 @@ export default function ThoughtPage() {
                     isCreating?<ThoughtCreationForm isCreating={isCreating} setIsCreating={handleCreation}/>:
                         <></>
                 }
+                {
+                    isDeleting?<DeleteThoughtForm isDeleting={isDeleting} handleDeleting={handleDeleting} thoughtName={toDeleteName}/>:
+                        <></>
+                }
                 <div className="flex flex-row flex-wrap justify-center gap-x-10 gap-y-5 p-4">
                     {
                         data.map((thought:ThoughtType) => {
                             return (
-                                <SingleThought thought={thought}/>
+                                <SingleThought thought={thought} handleDelete={handleDeleting} setToDeleteName={handleThoughtToDeleteName}/>
                             )
                         })
                     }

@@ -93,9 +93,9 @@ export default function ThoughtCreationForm(prop:{isCreating:boolean, setIsCreat
                         )}
                     </div>
                     <div className="actionButtons bg-[#2e4285] grid grid-cols-2 gap-1.5 pt-4">
-                        <button className="closeButton rounded-[20px] border-none text-white bg-[#8b0000] hover:bg-red-600 py-1.5 px-4 cursor-pointer transition-colors duration-300"
+                        <button className="rounded-[20px] border-none text-white bg-[#8b0000] hover:bg-red-600 py-1.5 px-4 cursor-pointer transition-colors duration-300"
                                 onClick={prop.setIsCreating} type={"button"}>Close</button>
-                        <button className="submitButton rounded-[20px] border-none text-white bg-[#006400] hover:bg-green-600 py-1.5 px-4 cursor-pointer transition-colors duration-300 disabled:opacity-50"
+                        <button className="rounded-[20px] border-none text-white bg-[#006400] hover:bg-green-600 py-1.5 px-4 cursor-pointer transition-colors duration-300 disabled:opacity-50"
                                 type="submit" disabled={isSubmitting}>{isSubmitting ? "Creating...": "Create"}</button>
                     </div>
                 </form>

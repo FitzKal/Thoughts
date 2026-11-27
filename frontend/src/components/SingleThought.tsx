@@ -2,7 +2,7 @@ import type {ThoughtType} from "../types/ThoughtType.ts";
 import {useState} from "react";
 import EditThoughtForm from "./EditThoughtForm.tsx";
 
-export default function SingleThought(prop:{thought:ThoughtType}){
+export default function SingleThought(prop:{thought:ThoughtType, handleDelete: () => void, setToDeleteName: (name:string) =>void}){
     const[isEditing, setIsEditing] = useState(false);
 
     const progressionColour = (progress:string)=>{
@@ -24,7 +24,11 @@ export default function SingleThought(prop:{thought:ThoughtType}){
         <div id={"background"} className="border border-black bg-[#121212] flex flex-col items-center flex-wrap w-[40%] min-w-[280px] rounded-[10px] py-4 px-4 hover:scale-105 hover:bg-[#141414] transition-all duration-300">
             <div className="actionButtonContainer bg-transparent flex justify-between w-full px-2 mb-2">
                 <button className="editThoughtButton text-white bg-orange-500 hover:bg-[#e6ae43] transition-colors duration-300 rounded-[20px] p-2 cursor-pointer" onClick={handleEditing}>Edit</button>
-                <button className="deleteThoughtButton text-white bg-[#8b0000] hover:bg-[#c51b1b] transition-colors duration-300 rounded-[20px] px-3 py-1 cursor-pointer">X</button>
+                <button className="deleteThoughtButton text-white bg-[#8b0000] hover:bg-[#c51b1b] transition-colors duration-300 rounded-[20px] px-3 py-1 cursor-pointer"
+                onClick={() =>{
+                    prop.handleDelete()
+                    prop.setToDeleteName(prop.thought.name)
+                }}>X</button>
             </div>
             <div className="editFormContainer bg-transparent">
                 {
