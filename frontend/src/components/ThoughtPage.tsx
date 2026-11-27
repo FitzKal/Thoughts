@@ -16,7 +16,11 @@ export default function ThoughtPage() {
 
     const [isCreating, setIsCreating] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
-    const [toDeleteName, setToDeleteName] = useState<string>("");
+    const [toDeleteDetails, setToDeleteDetails] = useState<{id:number,name:string}>({
+        name : " ",
+        id:0
+    });
+
 
     useEffect(() => {
         if (isError){
@@ -38,8 +42,8 @@ export default function ThoughtPage() {
         setIsDeleting(!isDeleting)
     }
 
-    const handleThoughtToDeleteName = (name:string) =>{
-        setToDeleteName(name)
+    const handleThoughtToDeleteName = (name:string, id:number) =>{
+        setToDeleteDetails({name, id})
     }
 
 
@@ -55,14 +59,14 @@ export default function ThoughtPage() {
                         <></>
                 }
                 {
-                    isDeleting?<DeleteThoughtForm isDeleting={isDeleting} handleDeleting={handleDeleting} thoughtName={toDeleteName}/>:
+                    isDeleting?<DeleteThoughtForm isDeleting={isDeleting} handleDeleting={handleDeleting} deleteDetails={toDeleteDetails}/>:
                         <></>
                 }
                 <div className="flex flex-row flex-wrap justify-center gap-x-10 gap-y-5 p-4">
                     {
                         data.map((thought:ThoughtType) => {
                             return (
-                                <SingleThought thought={thought} handleDelete={handleDeleting} setToDeleteName={handleThoughtToDeleteName}/>
+                                <SingleThought thought={thought} handleDelete={handleDeleting} setToDeleteDetails={handleThoughtToDeleteName}/>
                             )
                         })
                     }

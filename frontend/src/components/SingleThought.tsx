@@ -2,7 +2,7 @@ import type {ThoughtType} from "../types/ThoughtType.ts";
 import {useState} from "react";
 import EditThoughtForm from "./EditThoughtForm.tsx";
 
-export default function SingleThought(prop:{thought:ThoughtType, handleDelete: () => void, setToDeleteName: (name:string) =>void}){
+export default function SingleThought(prop:{thought:ThoughtType, handleDelete: () => void, setToDeleteDetails: (name:string, id:number) =>void}){
     const[isEditing, setIsEditing] = useState(false);
 
     const progressionColour = (progress:string)=>{
@@ -27,7 +27,7 @@ export default function SingleThought(prop:{thought:ThoughtType, handleDelete: (
                 <button className="deleteThoughtButton text-white bg-[#8b0000] hover:bg-[#c51b1b] transition-colors duration-300 rounded-[20px] px-3 py-1 cursor-pointer"
                 onClick={() =>{
                     prop.handleDelete()
-                    prop.setToDeleteName(prop.thought.name)
+                    prop.setToDeleteDetails(prop.thought.name, prop.thought.id)
                 }}>X</button>
             </div>
             <div className="editFormContainer bg-transparent">
