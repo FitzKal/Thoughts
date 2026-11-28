@@ -41,7 +41,7 @@ public class TestUtils {
                 .build();
     }
 
-    private User mockUser(){
+    public User mockUser(){
         return User.builder().id(Id)
                 .email(email)
                 .password(password)
@@ -49,7 +49,7 @@ public class TestUtils {
                 .build();
     }
 
-    private UserDTO mockUserDTO(){
+    public UserDTO mockUserDTO(){
         return UserDTO.builder().id(Id)
                 .email(email)
                 .password(password)

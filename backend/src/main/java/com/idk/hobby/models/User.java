@@ -5,9 +5,7 @@ import lombok.*;
 
 @Entity
 @Table(name = "Users")
-@Getter
-@Setter
-@ToString
+@Data
 @RequiredArgsConstructor
 @Builder
 @AllArgsConstructor
