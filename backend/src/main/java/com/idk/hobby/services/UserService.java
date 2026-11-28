@@ -47,4 +47,11 @@ public class UserService implements UserManageMethods {
         return userDTO;
     }
 
+    @Override
+    public UserDTO saveUser(UserDTO userDTO) {
+        userRepository.save(userConverter.userDTOToUserConverter(userDTO));
+        return userDTO;
+    }
+
+
 }

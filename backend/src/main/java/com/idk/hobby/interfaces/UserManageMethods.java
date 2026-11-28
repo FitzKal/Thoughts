@@ -9,5 +9,7 @@ public interface UserManageMethods {
     List<UserDTO> getAllUsers();
     String deleteUserById(Long id);
     UserDTO editUser(Long id, UserDTO userDTO);
+    UserDTO saveUser(UserDTO userDTO);
+
 
 }
