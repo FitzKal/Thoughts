@@ -1,5 +1,6 @@
 package com.idk.hobby.models;
 
+import com.idk.hobby.enums.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,4 +15,5 @@ public class UserDTO {
     private String userName;
     private String email;
     private String password;
+    private Role role;
 }

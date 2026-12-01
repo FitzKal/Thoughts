@@ -1,5 +1,6 @@
 package com.idk.hobby.models;
 
+import com.idk.hobby.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -18,4 +19,6 @@ public class User {
     @Column(unique = true)
     private String email;
     private String password;
+    @Enumerated(value = EnumType.STRING)
+    private Role role;
 }
