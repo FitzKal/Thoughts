@@ -14,7 +14,7 @@ import java.util.Date;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class JWTBlackList {
+public class JWTBlackListedTokens {
     @Id
     private Long id;
     private Date expirationDate;
