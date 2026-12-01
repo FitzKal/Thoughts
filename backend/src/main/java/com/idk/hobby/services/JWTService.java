@@ -10,6 +10,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
@@ -22,12 +23,14 @@ import java.util.function.Function;
 @Service
 public class JWTService {
     private final String secretKey;
+    @Autowired
     private BlackListRepository blackListRepository;
+    @Autowired
     private UserRepository userRepository;
 
     public JWTService() {
         try{
-            KeyGenerator keyGenerator = KeyGenerator.getInstance("HmnacSHA256");
+            KeyGenerator keyGenerator = KeyGenerator.getInstance("HmacSHA256");
             SecretKey key = keyGenerator.generateKey();
             secretKey = Base64.getEncoder().encodeToString(key.getEncoded());
         }catch (NoSuchAlgorithmException e){
@@ -52,7 +55,7 @@ public class JWTService {
         return Keys.hmacShaKeyFor(keyBytes);
     }
 
-    private String extractUserNameFromToken(String token){
+    public String extractUserNameFromToken(String token){
         return extractClaim(token,Claims::getSubject);
     }
 
