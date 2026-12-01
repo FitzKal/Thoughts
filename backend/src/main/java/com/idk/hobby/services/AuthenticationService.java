@@ -8,6 +8,7 @@ import com.idk.hobby.models.LoginResponseDTO;
 import com.idk.hobby.models.RegisterUserDTO;
 import com.idk.hobby.models.User;
 import com.idk.hobby.repositories.UserRepository;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -51,6 +52,11 @@ public class AuthenticationService {
                     .token(token).build();
         }
         throw new IncorrectCredentialException("There is an existing user with the same email or username");
+    }
+
+    public String logout(HttpServletRequest request){
+        jwtService.addToBlackList(request);
+        return "You have been successfully logged out.";
     }
 
     private boolean checkIfUserExistsByUsername(String userName){
